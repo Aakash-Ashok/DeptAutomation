@@ -49,7 +49,7 @@ export default function Login() {
           </Field>
           <Button type="submit" loading={busy} className="w-full">Sign in</Button>
         </form>
-        {import.meta.env.DEV && (
+        {import.meta.env.VITE_SHOW_DEMO !== 'false' && (
           <div className="mt-6 text-center text-xs text-slate-500">
             <div className="mb-2">Demo accounts (after <code>seed_demo</code>):</div>
             <div className="flex flex-wrap justify-center gap-2">
