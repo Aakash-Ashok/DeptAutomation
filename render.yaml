@@ -1,0 +1,40 @@
+# Render Blueprint: one web service (Django API + built React app) and a Postgres database.
+# Deploy: push this repo to GitHub, then Render dashboard -> New -> Blueprint -> pick the repo.
+services:
+  - type: web
+    name: dept-automation
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: cd backend && gunicorn config.wsgi:application --workers 2 --timeout 120
+    healthCheckPath: /login
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: NODE_VERSION
+        value: "22"
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dept-db
+          property: connectionString
+      - key: ANTHROPIC_API_KEY
+        sync: false # entered in the dashboard, never committed
+      - key: LLM_MODEL
+        value: claude-opus-5-5
+      - key: TIME_ZONE
+        value: Asia/Kolkata
+    # Uploaded files (MEDIA) are wiped on every redeploy on the free plan.
+    # To keep them, switch `plan` to starter and uncomment:
+    # disk:
+    #   name: media
+    #   mountPath: /var/data/media
+    #   sizeGB: 1
+    # and add an env var MEDIA_ROOT=/var/data/media
+
+databases:
+  - name: dept-db
+    plan: free

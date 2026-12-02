@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark">. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Neutral, minimal greys (zinc) used everywhere the app says "slate". */
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f4f4f5;
+  --color-slate-200: #e4e4e7;
+  --color-slate-300: #d4d4d8;
+  --color-slate-400: #a1a1aa;
+  --color-slate-500: #71717a;
+  --color-slate-600: #52525b;
+  --color-slate-700: #3f3f46;
+  --color-slate-800: #27272a;
+  --color-slate-900: #18181b;
+  --color-slate-950: #09090b;
+
+  /* Semantic surfaces that flip with the theme. */
+  --color-canvas: #fafafa;   /* page background */
+  --color-surface: #ffffff;  /* cards, inputs, popovers */
+}
+
+/* Dark theme: invert the grey scale and turn light colour tints into translucent glows,
+   so every existing page adapts without per-component dark: classes. */
+.dark {
+  color-scheme: dark;
+  --color-canvas: #09090b;
+  --color-surface: #111113;
+
+  --color-slate-50: #18181b;
+  --color-slate-100: #1f1f23;
+  --color-slate-200: #2a2a2f;
+  --color-slate-300: #3f3f46;
+  --color-slate-400: #71717a;
+  --color-slate-500: #a1a1aa;
+  --color-slate-600: #c4c4cc;
+  --color-slate-700: #d4d4d8;
+  --color-slate-800: #e4e4e7;
+  --color-slate-900: #f4f4f5;
+  --color-slate-950: #fafafa;
+
+  --color-indigo-50: rgb(99 102 241 / 0.1);
+  --color-indigo-100: rgb(99 102 241 / 0.16);
+  --color-indigo-200: rgb(99 102 241 / 0.3);
+  --color-indigo-700: #a5b4fc;
+  --color-indigo-800: #c7d2fe;
+  --color-indigo-900: #c7d2fe;
+  --color-rose-50: rgb(244 63 94 / 0.1);
+  --color-rose-100: rgb(244 63 94 / 0.16);
+  --color-rose-200: rgb(244 63 94 / 0.3);
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+  --color-rose-900: #fecdd3;
+  --color-emerald-50: rgb(16 185 129 / 0.1);
+  --color-emerald-100: rgb(16 185 129 / 0.16);
+  --color-emerald-200: rgb(16 185 129 / 0.3);
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #a7f3d0;
+  --color-amber-50: rgb(245 158 11 / 0.1);
+  --color-amber-100: rgb(245 158 11 / 0.16);
+  --color-amber-200: rgb(245 158 11 / 0.3);
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fde68a;
+  --color-violet-50: rgb(139 92 246 / 0.1);
+  --color-violet-100: rgb(139 92 246 / 0.16);
+  --color-violet-200: rgb(139 92 246 / 0.3);
+  --color-violet-700: #c4b5fd;
+  --color-violet-800: #ddd6fe;
+  --color-violet-900: #ddd6fe;
+  --color-sky-50: rgb(14 165 233 / 0.1);
+  --color-sky-100: rgb(14 165 233 / 0.16);
+  --color-sky-200: rgb(14 165 233 / 0.3);
+  --color-sky-700: #7dd3fc;
+  --color-sky-800: #bae6fd;
+  --color-sky-900: #bae6fd;
+  --color-teal-50: rgb(20 184 166 / 0.1);
+  --color-teal-100: rgb(20 184 166 / 0.16);
+  --color-teal-200: rgb(20 184 166 / 0.3);
+  --color-teal-700: #5eead4;
+  --color-teal-800: #99f6e4;
+  --color-teal-900: #99f6e4;
+  --color-orange-50: rgb(249 115 22 / 0.1);
+  --color-orange-100: rgb(249 115 22 / 0.16);
+  --color-orange-200: rgb(249 115 22 / 0.3);
+  --color-orange-700: #fdba74;
+  --color-orange-800: #fed7aa;
+  --color-orange-900: #fed7aa;
+}
+
+html, body, #root { height: 100%; }
+/* Let grid columns shrink so wide tables scroll inside their card instead of stretching the page. */
+.grid > * { min-width: 0; }
+body { @apply bg-canvas text-slate-800 antialiased; font-feature-settings: "cv11", "ss01"; }
+html { transition: background-color .2s ease; }
+
+::selection { background: color-mix(in oklab, var(--color-indigo-500) 25%, transparent); }
+
+/* Thin, quiet scrollbars. */
+* { scrollbar-width: thin; scrollbar-color: var(--color-slate-300) transparent; }
+
+.prose-sm p { margin: 0.4rem 0; }
+.prose-sm ul { list-style: disc; padding-left: 1.25rem; margin: 0.4rem 0; }
+.prose-sm ol { list-style: decimal; padding-left: 1.25rem; margin: 0.4rem 0; }
+.prose-sm h1, .prose-sm h2, .prose-sm h3 { font-weight: 600; margin: 0.6rem 0 0.3rem; }
+.prose-sm code { @apply bg-slate-100 rounded px-1 text-[0.85em]; }
+
+/* Recharts tooltips follow the theme. */
+.recharts-default-tooltip { background: var(--color-surface) !important; border-color: var(--color-slate-200) !important; border-radius: 0.5rem; }
+.recharts-cartesian-axis-tick text { fill: var(--color-slate-500); }

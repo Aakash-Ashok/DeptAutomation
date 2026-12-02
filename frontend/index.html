@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Department Portal</title>
+    <script data-theme-init>
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // If the app fails to start (e.g. scripts blocked on a phone), show why instead of a blank page.
+      (function () {
+        var errs = [];
+        function show() {
+          var root = document.getElementById('root');
+          if (root && !root.hasChildNodes()) {
+            root.innerHTML = '<div style="font:15px system-ui;padding:20px;color:#b91c1c"><b>The app could not start.</b><br>' +
+              (errs.length ? errs.join('<br>') : 'Scripts did not load (blocked or unsupported browser).') +
+              '<br><br><span style="color:#555">' + navigator.userAgent + '</span></div>';
+          }
+        }
+        window.addEventListener('error', function (e) {
+          errs.push((e.message || ('Failed to load ' + ((e.target && (e.target.src || e.target.href)) || 'a resource'))));
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) { errs.push(String(e.reason)); });
+        setTimeout(show, 6000);
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

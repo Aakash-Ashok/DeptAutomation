@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Django / local artifacts
+db.sqlite3
+media/
+staticfiles/
+ai/ml_models/*.joblib
+
+# Secrets
+.env
+!.env.example
